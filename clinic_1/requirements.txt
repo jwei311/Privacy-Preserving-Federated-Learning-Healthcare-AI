@@ -1,0 +1,14 @@
+# Python 3.11 runtime dependencies for the FYP demo.
+# PyTorch CPU wheels keep the Docker images portable across PCs without requiring CUDA.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+flwr==1.17.0
+streamlit==1.41.1
+Flask==3.1.0
+requests==2.32.3
+numpy==1.26.4
+pandas==2.2.3
+Pillow==11.1.0
+scikit-learn==1.6.1

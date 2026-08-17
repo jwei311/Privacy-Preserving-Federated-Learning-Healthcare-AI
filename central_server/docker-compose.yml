@@ -1,0 +1,31 @@
+services:
+  central-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: central-server
+
+    ports:
+      - "8501:8501"
+      - "5000:5000"
+      - "8080:8080"
+
+    environment:
+      CENTRAL_BACKEND_HOST: "0.0.0.0"
+      CENTRAL_BACKEND_PORT: "5000"
+      CENTRAL_BACKEND_URL: "http://127.0.0.1:5000"
+
+      FLOWER_SERVER_BIND_ADDRESS: "0.0.0.0:8080"
+
+      FL_MODEL_DIR: "/app/model"
+      FL_TEST_IMAGE_DIR: "/app/test_data"
+      FL_TEST_METADATA_PATH: "/app/test_metadata.csv"
+      FL_GLOBAL_MODEL_PATH: "/app/runtime/test_global_model.pt"
+
+    volumes:
+      - ./test_data:/app/test_data:ro
+      - ./test_metadata.csv:/app/test_metadata.csv:ro
+      - ./runtime:/app/runtime
+
+    restart: unless-stopped
